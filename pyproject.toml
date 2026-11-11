@@ -21,6 +21,9 @@ requires-python = ">=3.11"
 # builds on, so it must be importable anywhere. numpy-style extensions subclass Space in their own package.
 dependencies = []
 
+[project.urls]
+Source = "https://github.com/zacharyyamaoka/dataclass_values"
+
 [project.optional-dependencies]
 test = ["pytest>=8"]
 
