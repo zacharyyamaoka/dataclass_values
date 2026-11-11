@@ -7,7 +7,17 @@ from dataclasses import dataclass, field
 
 import pytest
 
-from dataclass_values import Basis, Choice, LogUniform, Normal, Space, TupleValue, Uniform, Value, meta
+from dataclass_values import (
+    Basis,
+    Choice,
+    LogUniform,
+    Normal,
+    Space,
+    TupleValue,
+    Uniform,
+    Value,
+    meta,
+)
 
 
 @dataclass(frozen=True)
@@ -114,7 +124,9 @@ def test_a_string_choice_is_sampled():
         kind: str
 
     seen = {
-        Space(Gripper(Value("suction", choices=("suction", "jaw", "hook")))).sample(random.Random(s)).kind
+        Space(Gripper(Value("suction", choices=("suction", "jaw", "hook"))))
+        .sample(random.Random(s))
+        .kind
         for s in range(40)
     }
     assert seen == {"suction", "jaw", "hook"}

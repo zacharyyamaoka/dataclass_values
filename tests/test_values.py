@@ -124,9 +124,7 @@ def test_four_overloads_are_registered_in_order():
         "IntValue": IntValue, "FloatValue": FloatValue, "StrValue": StrValue,
         "TupleValue": TupleValue, "Distribution": typing.Any, "Basis": Basis,
     }  # fmt: skip
-    returns = [
-        typing.get_type_hints(o, ns)["return"] for o in typing.get_overloads(Value.__new__)
-    ]
+    returns = [typing.get_type_hints(o, ns)["return"] for o in typing.get_overloads(Value.__new__)]
     assert returns == [IntValue, FloatValue, StrValue, TupleValue]
 
 
