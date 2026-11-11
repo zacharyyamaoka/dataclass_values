@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "dataclass-values"
+version = "0.1.0"
+description = "Value(1.2, \"m\", low=0.6, high=1.85, source=\"...\"): a float, int, str or tuple that remembers where it came from, plus a Space derived from any dataclass of them."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Zach Yamaoka" }]
+keywords = ["dataclasses", "units", "provenance", "sampling", "configuration"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Typing :: Typed",
+]
+requires-python = ">=3.11"
+# WHY zero runtime dependencies: this is the layer every other package (robot_msgs, the dataclass viewer)
+# builds on, so it must be importable anywhere. numpy-style extensions subclass Space in their own package.
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dataclass_values"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
