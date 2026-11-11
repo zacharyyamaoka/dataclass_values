@@ -49,5 +49,5 @@ Zach's rule (Oct 5 2026, do not re-litigate):
 ## Tests
 
 ```bash
-env -u VIRTUAL_ENV uv run --directory /home/bam/dataclass_values --isolated --extra test python -m pytest -q
+env -u VIRTUAL_ENV uv run --isolated --extra test python -m pytest -q
 ```
