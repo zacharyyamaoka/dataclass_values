@@ -27,6 +27,8 @@ nav:
   - Reference: reference/index.md
   - Explanation:
       - explanation/index.md
+      - System: explanation/system.md
+      - Domain model: explanation/domain-model.md
       - Contract: explanation/contract.md
       - Release gate: explanation/release-gate.md
       - Why a Value is the builtin: explanation/why.md
@@ -34,13 +36,21 @@ nav:
       - Built on · Used by: explanation/graph.md
 hooks:
   - tools/mkdocs_hooks/decisions.py
+  - tools/mkdocs_hooks/domain_model.py
+extra_css:
+  - stylesheets/extra.css
 markdown_extensions:
   - admonition
   - tables
   - attr_list
   - toc: {permalink: true}
   - pymdownx.highlight
-  - pymdownx.superfences
+  - md_in_html                # <figure markdown> for captioned images and videos
+  - pymdownx.superfences:
+      custom_fences:          # ```mermaid blocks render as diagrams (Material draws them, light and dark)
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
   - pymdownx.tilde          # ~~strike~~ for superseded decisions
   - pymdownx.snippets:
       base_path: ["."]

@@ -9,6 +9,9 @@ test can say what was wrong. `plain(obj)` returns the same object with bare buil
 import json
 from dataclasses import asdict, dataclass, field
 
+import matplotlib.pyplot as plt
+from matplotlib.patches import Rectangle
+
 from dataclass_values import Space, Value, plain
 
 
@@ -31,6 +34,23 @@ measured = Pick(Point(0.7, 0.0, 0.31), "vacuum")
 print(Space(planned).contains(measured))
 for line in Space(planned).violations(measured):
     print(line)
+
+# %%
+# The same check, drawn: the box is the space `Space(planned)` derives from the `low`/`high` on `x` and `z`; the
+# measured pick lands outside it, and each refusal is written beside it exactly as `violations()` returned it.
+
+x, z = planned.position.x, planned.position.z
+fig, ax = plt.subplots(figsize=(7.2, 3.4))
+ax.add_patch(Rectangle((x.low, z.low), x.high - x.low, z.high - z.low, fc="#3f51b5", alpha=0.15, ec="#3f51b5"))
+ax.plot([x], [z], "o", color="#2e7d32", ms=9, label=f"planned: contains → {Space(planned).contains(planned)}")
+ax.plot([measured.position.x], [measured.position.z], "X", color="#c62828", ms=11,
+        label=f"measured: contains → {Space(planned).contains(measured)}")
+ax.text(0.98, 0.04, "\n".join(Space(planned).violations(measured)), transform=ax.transAxes, ha="right", va="bottom",
+        family="monospace", fontsize=8.5, color="#c62828")
+ax.set(xlim=(0.35, 0.75), ylim=(0.22, 0.38), xlabel=f"position.x ({x.unit})", ylabel=f"position.z ({z.unit})",
+       title=f"x in [{x.low}, {x.high}], z in [{z.low}, {z.high}], gripper in {planned.gripper.choices}")
+ax.legend(loc="upper left", fontsize=8.5, frameon=False)
+fig.tight_layout()
 
 # %%
 # At a runtime boundary, strip the evidence: the result is the same dataclass with plain floats and strings.
