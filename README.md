@@ -24,7 +24,7 @@ The syntax applies to any domain, so it is its own package: robot_msgs is one vo
 py_dataclass_viewer is one app built on it (Zach, 2026-11-10: "the pydataclass syntax can technically
 apply to any domain! robot_msgs is just a particular domain.").
 
-Zach's rule (Oct 5 2026, do not re-litigate):
+Zach's rule (Oct 5 2026, do not re-litigate; decisions live in [`docs/peps/`](docs/peps/README.md)):
 
 - `Value(1.2, "m", low=0.6, high=1.85, basis=Basis.CHOSEN, source="...")` IS the builtin: a
   float/int/str/tuple subclass. "I definitely don't want to have to do `width_m.value`."

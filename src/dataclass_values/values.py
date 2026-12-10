@@ -44,11 +44,11 @@ class Basis(StrEnum):
 class Source:
     """Where in a document a value was read: `Source(url, kind=, page=, quote=, raw=, applies_to=)`.
 
-    WHY (Zach, 2026-12-10): robotparts' `Spec` and `Value` each kept their own provenance
-    fields, and `Value.source` was a free string with no page or quote, so a catalog number lost
-    its citation the moment it entered a config. One citation shape, here, so it travels with the
-    number; a quote plus a page is a location the Source Highlighter can draw.
-    `Value(..., source=)` takes a `Source` or a str.
+    WHY (Zach, 2026-12-10; docs/peps/0002-source-citation-type.md): robotparts' `Spec` and
+    `Value` each kept their own provenance fields, and `Value.source` was a free string with no
+    page or quote, so a catalog number lost its citation the moment it entered a config. One
+    citation shape, here, so it travels with the number; a quote plus a page is a location the
+    Source Highlighter can draw. `Value(..., source=)` takes a `Source` or a str.
     """
 
     url: str = ""
