@@ -1,3 +1,13 @@
+---
+type: decision
+id: "0001"
+title: "Value is the builtin, Space is derived, plain() strips"
+package: dataclass_values
+status: accepted
+date: 2026-10-05
+tags: [decision]
+---
+
 # PEP 0001: Value is the builtin, Space is derived, plain() strips
 
 - **Status:** accepted 2026-10-05 (Zach); own package 2026-11-10. Written down 2026-12-10 from the README's rule,

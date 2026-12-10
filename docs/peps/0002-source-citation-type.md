@@ -1,3 +1,13 @@
+---
+type: decision
+id: "0002"
+title: "Source, one citation type shared with robotparts' Spec"
+package: dataclass_values
+status: accepted
+date: 2026-12-10
+tags: [decision]
+---
+
 # PEP 0002: Source, one citation type shared with robotparts' Spec
 
 - **Status:** accepted 2026-12-10 (Zach). Code: `c35fb25` (`Source` in `src/dataclass_values/values.py`).
