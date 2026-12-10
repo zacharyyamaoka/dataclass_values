@@ -40,6 +40,28 @@ class Basis(StrEnum):
     SAMPLED = "sampled"  # drawn by Space.sample() from this value's range, choices or distribution
 
 
+@dataclass(frozen=True)
+class Source:
+    """Where in a document a value was read: `Source(url, kind=, page=, quote=, raw=, applies_to=)`.
+
+    WHY (Zach, 2026-12-10): robotparts' `Spec` and `Value` each kept their own provenance
+    fields, and `Value.source` was a free string with no page or quote, so a catalog number lost
+    its citation the moment it entered a config. One citation shape, here, so it travels with the
+    number; a quote plus a page is a location the Source Highlighter can draw.
+    `Value(..., source=)` takes a `Source` or a str.
+    """
+
+    url: str = ""
+    kind: str = ""  # who published it: manufacturer, distributor, retailer, private, derived, ...
+    page: int | None = None
+    quote: str = ""  # the exact words on the page, for finding it again
+    raw: str = ""  # the value as the source wrote it ("Stroke 85 mm 3.35 in")
+    applies_to: str = ""  # the model the document is for, when not this one
+
+    def __str__(self) -> str:
+        return f"{self.url} p.{self.page}" if self.page is not None else self.url
+
+
 # --- distributions: per-value, first class ---
 @dataclass(frozen=True)
 class Uniform:
@@ -136,7 +158,7 @@ class Value:
         choices: tuple | None = None,
         dist: Distribution | None = None,
         basis: Basis | None = None,
-        source: str = "",
+        source: str | Source = "",
         measured_by: str = "",
         notes: str = "",
         date_accessed: str = "",
@@ -155,7 +177,7 @@ class Value:
         choices: tuple | None = None,
         dist: Distribution | None = None,
         basis: Basis | None = None,
-        source: str = "",
+        source: str | Source = "",
         measured_by: str = "",
         notes: str = "",
         date_accessed: str = "",
@@ -174,7 +196,7 @@ class Value:
         choices: tuple | None = None,
         dist: Distribution | None = None,
         basis: Basis | None = None,
-        source: str = "",
+        source: str | Source = "",
         measured_by: str = "",
         notes: str = "",
         date_accessed: str = "",
@@ -193,7 +215,7 @@ class Value:
         choices: tuple | None = None,
         dist: Distribution | None = None,
         basis: Basis | None = None,
-        source: str = "",
+        source: str | Source = "",
         measured_by: str = "",
         notes: str = "",
         date_accessed: str = "",

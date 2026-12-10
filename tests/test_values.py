@@ -15,7 +15,7 @@ from pathlib import Path
 import pytest
 
 import dataclass_values
-from dataclass_values import Basis, TupleValue, Value, meta, plain
+from dataclass_values import Basis, Source, TupleValue, Value, meta, plain
 from dataclass_values.values import FloatValue, IntValue, StrValue
 
 SRC = Path(__file__).resolve().parents[1] / "src"
@@ -31,7 +31,7 @@ def test_the_package_is_stdlib_only():
 
 def test_public_names():
     assert set(dataclass_values.__all__) == {
-        "Basis", "Choice", "FloatValue", "IntValue", "LogUniform", "Normal", "Space",
+        "Basis", "Choice", "FloatValue", "IntValue", "LogUniform", "Normal", "Source", "Space",
         "StrValue", "TupleValue", "Uniform", "Value", "meta", "plain", "v",
     }  # fmt: skip
     assert dataclass_values.v is Value
@@ -122,7 +122,7 @@ def test_plain_and_nested_containers():
 def test_four_overloads_are_registered_in_order():
     ns = {
         "IntValue": IntValue, "FloatValue": FloatValue, "StrValue": StrValue,
-        "TupleValue": TupleValue, "Distribution": typing.Any, "Basis": Basis,
+        "TupleValue": TupleValue, "Distribution": typing.Any, "Basis": Basis, "Source": Source,
     }  # fmt: skip
     returns = [typing.get_type_hints(o, ns)["return"] for o in typing.get_overloads(Value.__new__)]
     assert returns == [IntValue, FloatValue, StrValue, TupleValue]

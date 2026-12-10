@@ -38,6 +38,9 @@ Zach's rule (Oct 5 2026, do not re-litigate):
 - `Value(raw, unit=None, *, low, high, step, choices, dist, basis, source, measured_by, notes, date_accessed)`
   returns `FloatValue | IntValue | StrValue | TupleValue` (also exported). Refused at construction when
   outside `[low, high]` (tuples elementwise) or not in `choices`. `v` is a short alias.
+- `Source(url, *, kind, page, quote, raw, applies_to)`: where in a document a value was read; pass it
+  as `source=` (a plain string still works). `str(source)` is `url p.N`. robotparts' `Spec.to_value()`
+  emits it, so a catalog number keeps its page and quote inside a config.
 - `meta(x)` the evidence dict or `None`; `plain(obj)` strips every `Value`, through dataclasses,
   lists and tuples.
 - `Basis`: `CHOSEN DATASHEET MARKET ASSUMED MEASURED SAMPLED` (a `StrEnum`).
