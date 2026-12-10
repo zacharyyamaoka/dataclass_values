@@ -33,11 +33,18 @@ print("every draw inside the space:", all(space.contains(d) for d in draws))
 # The speed is drawn from `Normal(0.5, 0.08)` and clipped to `[0.3, 0.7]` (the spikes at the edges); the width has no
 # distribution, so it is drawn uniformly from its range.
 
-fig, (ax_speed, ax_width) = plt.subplots(1, 2, figsize=(9, 3.2))
+fig, (ax_speed, ax_width) = plt.subplots(2, 1, figsize=(6.4, 4))  # 16:10, so the gallery card shows it whole
 ax_speed.hist([d.speed_mps for d in draws], bins=50, color="#3f7fbf")
 ax_speed.axvline(0.3, color="0.3", ls="--")
 ax_speed.axvline(0.7, color="0.3", ls="--")
-ax_speed.set(title="speed_mps: Normal(0.5, 0.08), clipped", xlabel="m/s", ylabel="draws")
+ax_speed.set_title("speed_mps: Normal(0.5, 0.08), clipped", loc="left", fontsize=14)
+ax_speed.set_xlabel("m/s", fontsize=12)
 ax_width.hist([d.width_m for d in draws], bins=50, color="#bf7f3f")
-ax_width.set(title="width_m: uniform in [0.6, 1.85]", xlabel="m")
+ax_width.set_title("width_m: uniform in [0.6, 1.85]", loc="left", fontsize=14)
+ax_width.set_xlabel("m", fontsize=12)
+for ax in (ax_speed, ax_width):
+    ax.set_yticks([])
+    ax.tick_params(labelsize=11)
+    for side in ("top", "right", "left"):
+        ax.spines[side].set_visible(False)
 fig.tight_layout()

@@ -8,6 +8,9 @@ sampled by `Space(...).sample()`, and stripped to plain floats by `plain()` for 
 the figure is read back from the objects below; nothing is typed into the plot by hand. This figure is the docs hero.
 """
 
+# WHY the second figure is the gallery card (Zach, /rate bad 2026-12-10): the four-panel hero is unreadable at card size.
+# mkdocs_gallery_thumbnail_number = 2
+
 import json
 import random
 import textwrap
@@ -149,3 +152,28 @@ y = 0.98
 for text, color in lines:
     write(ax, y, text, color)
     y -= 0.11 * (text.count("\n") + 1) if text else 0.05
+
+# %%
+# The same life in one picture, for the gallery card: one field authored, sampled, and a measurement checked against it.
+
+speed = cell.belt_speed_mps
+fig, ax = plt.subplots(figsize=(6.4, 4), dpi=100, facecolor="white")
+ax.hist([draw.belt_speed_mps for draw in draws], bins=40, color=ACCENT, alpha=0.35)
+for bound in (speed.low, speed.high):
+    ax.axvline(bound, color=MUTED, ls="--", lw=1.5)
+top = ax.get_ylim()[1]
+ax.plot([speed], [top * 0.08], "o", color=OK, ms=16)
+ax.text(speed, top * 0.16, f"authored {speed:g}", ha="center", color=OK, fontsize=14, fontweight="bold")
+ax.plot([measured.belt_speed_mps], [top * 0.08], "X", color=BAD, ms=18)
+ax.text(measured.belt_speed_mps, top * 0.16, "measured\nrefused", ha="center", color=BAD, fontsize=14, fontweight="bold")
+ax.text(0.98, 0.97, f"{len(draws)} draws from\n{speed.dist}", transform=ax.transAxes, ha="right", va="top", color=ACCENT,
+        fontsize=13)
+ax.set_xlim(speed.low - 0.08, measured.belt_speed_mps + 0.08)
+ax.set_ylim(0, top * 1.15)
+ax.set_yticks([])
+ax.set_xlabel(f"belt_speed_mps ({speed.unit}) · bounds [{speed.low:g}, {speed.high:g}]", fontsize=14, color=INK)
+ax.tick_params(labelsize=12, colors=MUTED)
+for side in ("top", "right", "left"):
+    ax.spines[side].set_visible(False)
+ax.set_title("author · sample · check", loc="left", fontsize=18, fontweight="bold", color=INK)
+fig.tight_layout()
