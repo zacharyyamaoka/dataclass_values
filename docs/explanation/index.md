@@ -1,0 +1,9 @@
+# Explanation
+
+The why behind the package.
+
+- [Contract](contract.md) — what goes in, what comes out, what it refuses.
+- [Release gate](release-gate.md) — one test per contract promise, in `tests/test_api.py`.
+- [Why a Value is the builtin](why.md) — the three rules, and why this is its own package.
+- [Decisions](../peps/index.md) — the forks it took and why.
+- [Built on · Used by](graph.md) — where it sits among the other packages.

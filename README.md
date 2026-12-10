@@ -1,8 +1,36 @@
-# dataclass-values
+# dataclass_values
 
-A number that remembers where it came from, and still is the number. Stdlib only.
+<!-- WHY this README is light (Zach, 2026-12-10, package standard): it is the repo's map of content — what it is, how
+to start, where everything else lives. Its links go to the published docs pages, so they work on GitHub and on the
+docs home alike. The depth lives in docs/ (single source of truth); the docs home includes the marked sections
+below verbatim (pymdownx.snippets), so they are written once. Headings are the package standard: keep them. -->
 
+<!-- --8<-- [start:overview] -->
+**A number + its evidence in → still the number out, plus a Space to sample and check it.**
+
+`Value(1.2, "m", low=0.6, high=1.85, source="site survey")` *is* a `float` (or `int`, `str`, `tuple`): arithmetic,
+ROS and JSON see the number, and its unit, range, basis and citation ride along. `Space(obj)` turns any dataclass of
+them into something you can sample and check, and `plain(obj)` strips the notes at a runtime boundary. Domain-free
+and stdlib-only: robot_msgs and py_dataclass_viewer are built on it.
+
+📖 **[Docs](https://zacharyyamaoka.github.io/dataclass_values/)** · [Gallery](https://zacharyyamaoka.github.io/dataclass_values/gallery/) · [Contract](https://zacharyyamaoka.github.io/dataclass_values/explanation/contract/) · [Decisions](https://zacharyyamaoka.github.io/dataclass_values/peps/)
+<!-- --8<-- [end:overview] -->
+
+## Install
+
+<!-- --8<-- [start:install] -->
+```bash
+pip install "dataclass-values @ git+https://github.com/zacharyyamaoka/dataclass_values"
+```
+
+Python ≥ 3.11, no runtime dependencies.
+<!-- --8<-- [end:install] -->
+
+## Quick start
+
+<!-- --8<-- [start:quickstart] -->
 ```python
+import random
 from dataclasses import dataclass
 from dataclass_values import Basis, Normal, Space, Value, plain
 
@@ -12,66 +40,82 @@ class Belt:
     speed_mps: float = Value(0.5, "m/s", dist=Normal(0.5, 0.05), low=0.2, high=0.8)
 
 belt = Belt()
-belt.width_m * 2                       # 2.4, a plain float
-Space(belt).sample()                   # a Belt, every ranged field redrawn, basis=SAMPLED
-Space(belt).violations(Belt(9.0, 0.5)) # ["width_m=9.0 outside [0.6, 1.85]"]
-plain(belt)                            # the same Belt with bare floats, for ROS / JSON
+print(belt.width_m * 2)                          # a plain float
+print(belt.width_m.unit, belt.width_m.source)    # the evidence rides along
+print(Space(belt).sample(random.Random(0)))      # a Belt, every ranged field redrawn
+print(Space(belt).violations(Belt(9.0, 0.5)))    # what is out of range, by field
+print(plain(belt))                               # bare floats, for ROS / JSON
 ```
 
-## Why
+```text
+2.4
+m site survey
+Belt(width_m=1.65552731440631, speed_mps=0.5026095994141304)
+['width_m=9.0 outside [0.6, 1.85]']
+Belt(width_m=1.2, speed_mps=0.5)
+```
+<!-- --8<-- [end:quickstart] -->
 
-The syntax applies to any domain, so it is its own package: robot_msgs is one vocabulary built on it,
-py_dataclass_viewer is one app built on it (Zach, 2026-11-10: "the pydataclass syntax can technically
-apply to any domain! robot_msgs is just a particular domain.").
+## Scope
 
-Zach's rule (Oct 5 2026, do not re-litigate; decisions live in [`docs/peps/`](docs/peps/README.md)):
+<!-- --8<-- [start:scope] -->
+**In scope:**
 
-- `Value(1.2, "m", low=0.6, high=1.85, basis=Basis.CHOSEN, source="...")` IS the builtin: a
-  float/int/str/tuple subclass. "I definitely don't want to have to do `width_m.value`."
-- Spaces are derived: `Space(obj).sample()` returns the same class, every ranged value marked
-  `basis=SAMPLED`. No second `PoseSpace` class to drift from the one it shadows.
-- `plain()` strips the notes at a runtime boundary. "We can use Value wherever we use a raw value
-  normally and we can always strip it back to the plain value."
+- A scalar, string or vector that carries its evidence (unit, range, step, choices, distribution, basis, `Source`
+  citation, who measured it) and still behaves as the builtin.
+- A `Space` derived from any dataclass of them: sample it, check another instance against it, extend it by subclass.
 
-## API
+**Out of scope, and where to look instead:**
 
-- `Value(raw, unit=None, *, low, high, step, choices, dist, basis, source, measured_by, notes, date_accessed)`
-  returns `FloatValue | IntValue | StrValue | TupleValue` (also exported). Refused at construction when
-  outside `[low, high]` (tuples elementwise) or not in `choices`. `v` is a short alias.
-- `Source(url, *, kind, page, quote, raw, applies_to)`: where in a document a value was read; pass it
-  as `source=` (a plain string still works). `str(source)` is `url p.N`. robotparts' `Spec.to_value()`
-  emits it, so a catalog number keeps its page and quote inside a config.
-- `meta(x)` the evidence dict or `None`; `plain(obj)` strips every `Value`, through dataclasses,
-  lists and tuples.
-- `Basis`: `CHOSEN DATASHEET MARKET ASSUMED MEASURED SAMPLED` (a `StrEnum`).
-- `Uniform`, `Normal`, `LogUniform`, `Choice`: per-value distributions with `.draw(rng)`.
-- `Space(instance)`: `.sample(rng=None)` the same class, every ranged `Value` redrawn with
-  `basis=SAMPLED`; `.contains(other)` bool; `.violations(other)` one line per broken field, by dotted
-  path (`belt.width_m`, `joints[1]`). Subclasses add bounds by overriding the hooks
-  `extra_draw(drawn, rng)` and `extra_violations(other)`; robot_msgs uses them for numpy array bounds.
-- Imports the standard library only.
+- Unit conversion and dimensional analysis — [pint](https://pint.readthedocs.io/); `unit` here is a label.
+- Array bounds and robot types (`Pose`, joint limits) —
+  [robot_msgs](https://github.com/zacharyyamaoka/robot_msgs), which subclasses `Space`.
+- Editing a config in a GUI — [py_dataclass_viewer](https://github.com/zacharyyamaoka/py_dataclass_viewer).
+- Finding and highlighting the quote a `Source` cites — [source-highlighter](https://github.com/zacharyyamaoka/source-highlighter).
+<!-- --8<-- [end:scope] -->
 
-## Release gate
+## Docs
 
-Each promise above has one test in [`tests/test_api.py`](tests/test_api.py) (public imports only).
-
-| Promise | Test (`tests/test_api.py::…`) |
+<!-- --8<-- [start:docs-map] -->
+| | |
 |---|---|
-| `Value` is the builtin carrier (float/int/str/tuple), `v` its alias | `test_value_is_the_builtin_carrier_for_float_int_str_and_tuple`, `test_v_is_a_short_alias_for_value` |
-| Arithmetic returns a plain number | `test_arithmetic_on_a_value_returns_a_plain_number` |
-| Refused outside `[low, high]` (tuples elementwise) or not in `choices` | `test_value_outside_low_high_is_refused_at_construction`, `test_tuple_value_is_checked_elementwise`, `test_value_not_in_choices_is_refused_at_construction` |
-| bool, None and other types refused | `test_bool_none_and_other_types_are_refused` |
-| Immutable; evidence survives copy and pickle | `test_value_is_immutable`, `test_value_keeps_its_evidence_through_copy_and_pickle` |
-| `Source` cites url, page, quote; a str still works | `test_source_cites_url_page_and_quote_on_a_value`, `test_a_plain_string_source_still_works` |
-| `meta` / `plain` | `test_meta_returns_the_evidence_or_none_for_a_plain_value`, `test_plain_strips_every_value_through_dataclasses_lists_and_tuples` |
-| `Basis`, distributions | `test_basis_is_a_string_enum_of_six_kinds`, `test_distributions_draw_from_an_rng` |
-| `Space.sample` | `test_space_sample_returns_the_same_class_with_ranged_fields_redrawn_as_sampled`, `test_space_sample_is_reproducible_and_leaves_the_authored_instance_untouched` |
-| `Space.violations` / `.contains` | `test_space_violations_name_every_broken_field_by_dotted_path`, `test_space_violations_report_choices`, `test_space_contains_every_sample_and_refuses_another_type` |
-| Subclass hooks | `test_space_subclass_hooks_add_draws_and_violations` |
-| Stdlib only (isolated interpreter) | `test_import_pulls_in_only_the_standard_library` |
+| [Tutorial](https://zacharyyamaoka.github.io/dataclass_values/tutorial/) | learn it by doing, simple → complex (the gallery, in order) |
+| [How-to](https://zacharyyamaoka.github.io/dataclass_values/how-to/) | cite a datasheet, strip at a boundary, add a kind of bound, run the tests |
+| [Reference](https://zacharyyamaoka.github.io/dataclass_values/reference/) | the API, generated from the code |
+| [Explanation](https://zacharyyamaoka.github.io/dataclass_values/explanation/) | why: the [contract](https://zacharyyamaoka.github.io/dataclass_values/explanation/contract/), the [decisions](https://zacharyyamaoka.github.io/dataclass_values/peps/) |
+<!-- --8<-- [end:docs-map] -->
 
-Full suite: 71 passed, 1 skipped (pyright check skips when pyright is absent). Rerun:
+## Decisions
 
-```bash
-env -u VIRTUAL_ENV uv run --isolated --directory /home/bam/dataclass_values --extra test python -m pytest -q
-```
+One record per real decision, in [`docs/peps/`](docs/peps/) (newest first; all of them on the
+[docs site](https://zacharyyamaoka.github.io/dataclass_values/peps/)).
+
+<!-- package-graph:decisions — generated from docs/peps frontmatter by tools/package_graph.py -->
+- [0003 · Adopt the package standard](docs/peps/0003-adopt-the-package-standard.md) — accepted, 2026-12-10
+- [0002 · Source, one citation type shared with robotparts' Spec](docs/peps/0002-source-citation-type.md) — accepted, 2026-12-10
+- [0001 · Value is the builtin, Space is derived, plain() strips](docs/peps/0001-value-is-the-builtin.md) — accepted, 2026-10-05
+<!-- /package-graph:decisions -->
+
+## Built on
+
+<!-- --8<-- [start:built-on] -->
+<!-- package-graph:built-on — generated from package.toml by tools/package_graph.py; edit package.toml -->
+| Part | Kind | Used for |
+|---|---|---|
+| [Python standard library (dataclasses, enum, random)](https://docs.python.org/3/library/dataclasses.html) | stock | the builtin subclasses, frozen dataclasses walked by Space and plain(), sampling (PSF) |
+| [pytest (dev only)](https://docs.pytest.org/) | stock | the tests (MIT) |
+| [MkDocs Material + mkdocs-gallery + mkdocstrings + matplotlib (docs only)](https://squidfunk.github.io/mkdocs-material/) | stock | this docs site, its gallery and the sampling plot |
+<!-- /package-graph:built-on -->
+<!-- --8<-- [end:built-on] -->
+
+## Used by
+
+<!-- --8<-- [start:used-by] -->
+<!-- package-graph:used-by — generated from the other packages' built_on by tools/package_graph.py; never hand-edit -->
+_No package under the scanned roots lists this one in its `built_on` yet._
+<!-- /package-graph:used-by -->
+<!-- --8<-- [end:used-by] -->
+
+## License
+
+MIT

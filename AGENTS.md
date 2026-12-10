@@ -1,5 +1,23 @@
 # dataclass_values — agent context
 
+This repo follows Zach's package standard (github.com/zacharyyamaoka/package_template; `uvx copier update --trust` pulls
+template changes). Its shape is the contract between packages, so keep it:
+
+- **README is the map, docs/ is the content.** README sections between `--8<-- [start:x]` / `[end:x]` markers are
+  included into the docs home verbatim; write them once, in the README. Everything deeper goes in docs/.
+  `tests/test_readme.py` runs the README quick start.
+- **docs/ has four kinds** (Diátaxis): tutorial/ (learning, simple → complex), how-to/ (one goal each), reference/
+  (generated from docstrings — write docstrings, not pages), explanation/ (contract.md, why.md). Decisions are
+  docs/peps/NNNN-slug.md, shown under the Explanation tab (see the "Record decisions" block below). Plus the gallery,
+  built from `examples/plot_NN_*.py` (offline), run on every docs build.
+- **One language, so its files sit at the root:** src/, tests/, examples/, pyproject.toml.
+- **Stdlib only at runtime** (PEP 0001): docs and test tools live in the `docs` / `dev` groups and the `test` extra.
+- **package.toml holds facts about this package only.** Built on is generated from it; Used by is generated from the
+  other packages' built_on (`python3 tools/package_graph.py --write --roots ~`). Never hand-edit either table.
+- **Reports** (HTML about work done) go in reports/, never docs/.
+
+Run: `env -u VIRTUAL_ENV uv run --isolated --extra test python -m pytest -q` · docs: `uv run --group docs mkdocs serve`
+
 <!-- decisions:begin -->
 ## Record decisions
 

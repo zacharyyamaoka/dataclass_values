@@ -23,9 +23,26 @@ dependencies = []
 
 [project.urls]
 Source = "https://github.com/zacharyyamaoka/dataclass_values"
+Documentation = "https://zacharyyamaoka.github.io/dataclass_values/"
 
 [project.optional-dependencies]
 test = ["pytest>=8"]
+
+# WHY both the `test` extra and the dev/docs groups: test.yml and publish.yml (and the README of older checkouts) run
+# `--extra test`; the package standard's docs.yml runs `--group dev` / `--group docs`.
+[dependency-groups]
+dev = ["pytest>=8"]
+# WHY pinned majors (package standard, 2026-12-10): every package's site must look the same; bump them in
+# package_template, then `uvx copier update --trust`. mkdocs-gallery 0.10.4 uses ast.Str (gone in Python 3.14), so
+# .python-version is 3.13; lift it when gallery ships a fix or the docs move to Zensical.
+docs = [
+    "mkdocs>=1.6,<2",          # 2.0 drops plugins; stay on 1.x until Zensical
+    "mkdocs-material>=9.7,<10",
+    "mkdocstrings[python]>=0.29",
+    "mkdocs-gallery>=0.10",
+    "pillow>=11",              # mkdocs-gallery makes the card thumbnails with it
+    "matplotlib>=3.9",         # the sampling example draws a histogram
+]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/dataclass_values"]
