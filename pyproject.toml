@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "dataclass-values"
-version = "0.1.0"
+version = "0.2.0"
 description = "Value(1.2, \"m\", low=0.6, high=1.85, source=\"...\"): a float, int, str or tuple that remembers where it came from, plus a Space derived from any dataclass of them."
 readme = "README.md"
 license = "MIT"
