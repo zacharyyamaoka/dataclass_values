@@ -112,6 +112,14 @@ class Space:
                     getattr(ranged, f.name), getattr(other, f.name), f"{path}{f.name}.", found
                 )
             return
+        # WHY: sample() draws every Value inside a list/tuple field, so violations() must check
+        # them too, or a sampled-in-range field can never be told from an out-of-range one
+        # (found by the release gate, 2026-12-10). Elements are named `joints[0]`.
+        if isinstance(ranged, (list, tuple)) and not isinstance(ranged, TupleValue):
+            if isinstance(other, (list, tuple)):
+                for index, (item, other_item) in enumerate(zip(ranged, other)):
+                    self._check(item, other_item, f"{path.rstrip('.')}[{index}].", found)
+            return
         m = meta(ranged)
         if not m:
             return
