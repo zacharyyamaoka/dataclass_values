@@ -2,6 +2,8 @@
 
 The why behind the package.
 
+- [System](system.md) — the parts and how a value flows through them, as one picture.
+- [Domain model](domain-model.md) — the types it speaks, drawn from the code.
 - [Contract](contract.md) — what goes in, what comes out, what it refuses.
 - [Release gate](release-gate.md) — one test per contract promise, in `tests/test_api.py`.
 - [Why a Value is the builtin](why.md) — the three rules, and why this is its own package.

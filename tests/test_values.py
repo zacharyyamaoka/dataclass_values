@@ -205,3 +205,20 @@ def test_plain_returns_a_bare_tuple_inside_a_dataclass():
     assert type(plain(rig).position_m) is tuple
     assert type(plain(rig.position_m)) is tuple
     assert plain(rig).position_m == (0.0, 0.0, 0.3)
+
+
+def test_range_error_keeps_its_closing_paren_around_the_citation():
+    """The refusal names its citation in balanced parentheses, and drops them when there is nothing to name.
+
+    WHY: the message was built then `.rstrip(" ()")`-ed, which also ate the closing paren of a real citation
+    (gallery 02 printed `... (https://robotiq.com/2f85-manual.pdf p.125`)."""
+    manual = Source("https://robotiq.com/2f85-manual.pdf", page=125)
+    with pytest.raises(ValueError) as cited:
+        Value(120.0, "mm", low=0.0, high=85.0, source=manual)
+    assert str(cited.value) == "120.0 outside [0.0, 85.0] (https://robotiq.com/2f85-manual.pdf p.125)"
+    with pytest.raises(ValueError) as unit_only:
+        Value(9.0, "m", low=0.6, high=1.85)
+    assert str(unit_only.value) == "9.0 outside [0.6, 1.85] (m)"
+    with pytest.raises(ValueError) as bare:
+        Value(9.0, low=0.6, high=1.85)
+    assert str(bare.value) == "9.0 outside [0.6, 1.85]"

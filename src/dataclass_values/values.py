@@ -272,9 +272,8 @@ class Value:
         for k, val in meta.items():
             object.__setattr__(obj, k, val)
         if low is not None and high is not None and not within(raw, low, high):
-            raise ValueError(
-                f"{raw!r} outside [{low}, {high}] ({source or unit or ''})".rstrip(" ()")
-            )
+            cited = source or unit  # WHY not .rstrip(" ()"): that also ate a real citation's closing paren
+            raise ValueError(f"{raw!r} outside [{low}, {high}]" + (f" ({cited})" if cited else ""))
         if meta["choices"] is not None and raw not in meta["choices"]:
             raise ValueError(f"{raw!r} not one of {meta['choices']}")
         return obj
