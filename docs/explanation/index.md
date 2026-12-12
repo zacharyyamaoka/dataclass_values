@@ -2,6 +2,7 @@
 
 The why behind the package.
 
+- [Scope](scope.md) — what it does, and what it leaves to others.
 - [System](system.md) — the parts and how a value flows through them, as one picture.
 - [Domain model](domain-model.md) — the types it speaks, drawn from the code.
 - [Contract](contract.md) — what goes in, what comes out, what it refuses.

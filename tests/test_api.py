@@ -1,4 +1,4 @@
-"""Release gate: one test per promise in README `## API`, called exactly as a user would.
+"""Release gate: one test per promise in the contract (docs/explanation/contract.md), called exactly as a user would.
 
 Public imports only. Read top to bottom: Value, Source, meta/plain, Basis, distributions, Space,
 then the stdlib-only promise.

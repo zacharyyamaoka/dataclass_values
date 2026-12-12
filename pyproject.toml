@@ -40,9 +40,10 @@ docs = [
     "mkdocs-material>=9.7,<10",
     "mkdocstrings[python]>=0.29",
     "mkdocs-gallery>=0.10",
+    "mkdocs-glightbox>=0.4",   # click an image: lightbox modal with zoom
     "pillow>=11",              # mkdocs-gallery makes the card thumbnails with it
     "matplotlib>=3.9",         # the sampling example draws a histogram
-    "mkdocs-panzoom-plugin>=0.5",
+    "mkdocs-panzoom-plugin>=0.5",  # full screen on diagrams
 ]
 
 [tool.hatch.build.targets.wheel]

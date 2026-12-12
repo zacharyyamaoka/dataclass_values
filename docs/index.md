@@ -18,18 +18,31 @@ from the real API.</figcaption>
 
 The parts, one by one: [System](explanation/system.md). The types, drawn from the code: [Domain model](explanation/domain-model.md).
 
-## Install
-
---8<-- "README.md:install"
-
 ## Quick start
 
 --8<-- "README.md:quickstart"
 
 ## Scope
 
---8<-- "README.md:scope"
+--8<-- "docs/explanation/scope.md:scope"
+
+[More on scope](explanation/scope.md) · [the contract](explanation/contract.md)
+
+## Built on
+
+--8<-- "README.md:built-on"
+
+## Used by
+
+--8<-- "README.md:used-by"
 
 ## Where to go next
 
---8<-- "README.md:docs-map"
+<!-- WHY here, not in the README (Zach, 2026-12-11: "really slim it down... most of the stuff should be in the
+documentation"): the docs map is for someone already on the docs site. -->
+| | |
+|---|---|
+| [Tutorial](tutorial/index.md) | learn it by doing, simple → complex (the [gallery](gallery/index.md), in order) |
+| [How-to](how-to/index.md) | cite a datasheet, strip at a boundary, add a kind of bound, run the tests |
+| [Reference](reference/index.md) | the API, generated from the code |
+| [Explanation](explanation/index.md) | why: the [scope](explanation/scope.md), the [contract](explanation/contract.md), the [decisions](peps/index.md) |

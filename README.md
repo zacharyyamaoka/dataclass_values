@@ -1,34 +1,28 @@
 # dataclass_values
 
-<!-- WHY this README is light (Zach, 2026-12-10, package standard): it is the repo's map of content — what it is, how
-to start, where everything else lives. Its links go to the published docs pages, so they work on GitHub and on the
-docs home alike. The depth lives in docs/ (single source of truth); the docs home includes the marked sections
-below verbatim (pymdownx.snippets), so they are written once. Headings are the package standard: keep them. -->
+<!-- WHY a card (Zach, 2026-12-11: "really slim it down... most of the stuff should be in the documentation"; picked
+proposal "A · Card"): the README is the cover page — hero, what it is, quick start, built on, used by. Everything else
+(scope, docs map, decisions) lives in docs/. The hero is the first gallery example's first figure,
+copied to docs/assets/hero.png on every docs build (tools/mkdocs_hooks/hero.py). The docs home includes the marked
+sections verbatim (pymdownx.snippets), so they are written once. Headings are the package standard: keep them. -->
+
+![dataclass_values at a glance: a dataclass of Values authored with unit, bounds and a citation, checked, sampled and stripped to plain floats](docs/assets/hero.png)
 
 <!-- --8<-- [start:overview] -->
 **A number + its evidence in → still the number out, plus a Space to sample and check it.**
 
-`Value(1.2, "m", low=0.6, high=1.85, source="site survey")` *is* a `float` (or `int`, `str`, `tuple`): arithmetic,
-ROS and JSON see the number, and its unit, range, basis and citation ride along. `Space(obj)` turns any dataclass of
-them into something you can sample and check, and `plain(obj)` strips the notes at a runtime boundary. Domain-free
-and stdlib-only: robot_msgs and py_dataclass_viewer are built on it.
-
-📖 **[Docs](https://zacharyyamaoka.github.io/dataclass_values/)** · [Gallery](https://zacharyyamaoka.github.io/dataclass_values/gallery/) · [Contract](https://zacharyyamaoka.github.io/dataclass_values/explanation/contract/) · [Decisions](https://zacharyyamaoka.github.io/dataclass_values/peps/)
+📖 **[Docs](https://zacharyyamaoka.github.io/dataclass_values/)** · [Gallery](https://zacharyyamaoka.github.io/dataclass_values/gallery/) · [API](https://zacharyyamaoka.github.io/dataclass_values/reference/) · [Decisions](https://zacharyyamaoka.github.io/dataclass_values/peps/)
 <!-- --8<-- [end:overview] -->
 
-## Install
+## Quick start
 
-<!-- --8<-- [start:install] -->
+<!-- --8<-- [start:quickstart] -->
 ```bash
 pip install "dataclass-values @ git+https://github.com/zacharyyamaoka/dataclass_values"
 ```
 
 Python ≥ 3.11, no runtime dependencies.
-<!-- --8<-- [end:install] -->
 
-## Quick start
-
-<!-- --8<-- [start:quickstart] -->
 ```python
 import random
 from dataclasses import dataclass
@@ -56,46 +50,6 @@ Belt(width_m=1.2, speed_mps=0.5)
 ```
 <!-- --8<-- [end:quickstart] -->
 
-## Scope
-
-<!-- --8<-- [start:scope] -->
-**In scope:**
-
-- A scalar, string or vector that carries its evidence (unit, range, step, choices, distribution, basis, `Source`
-  citation, who measured it) and still behaves as the builtin.
-- A `Space` derived from any dataclass of them: sample it, check another instance against it, extend it by subclass.
-
-**Out of scope, and where to look instead:**
-
-- Unit conversion and dimensional analysis — [pint](https://pint.readthedocs.io/); `unit` here is a label.
-- Array bounds and robot types (`Pose`, joint limits) —
-  [robot_msgs](https://github.com/zacharyyamaoka/robot_msgs), which subclasses `Space`.
-- Editing a config in a GUI — [py_dataclass_viewer](https://github.com/zacharyyamaoka/py_dataclass_viewer).
-- Finding and highlighting the quote a `Source` cites — [source-highlighter](https://github.com/zacharyyamaoka/source-highlighter).
-<!-- --8<-- [end:scope] -->
-
-## Docs
-
-<!-- --8<-- [start:docs-map] -->
-| | |
-|---|---|
-| [Tutorial](https://zacharyyamaoka.github.io/dataclass_values/tutorial/) | learn it by doing, simple → complex (the gallery, in order) |
-| [How-to](https://zacharyyamaoka.github.io/dataclass_values/how-to/) | cite a datasheet, strip at a boundary, add a kind of bound, run the tests |
-| [Reference](https://zacharyyamaoka.github.io/dataclass_values/reference/) | the API, generated from the code |
-| [Explanation](https://zacharyyamaoka.github.io/dataclass_values/explanation/) | why: the [contract](https://zacharyyamaoka.github.io/dataclass_values/explanation/contract/), the [decisions](https://zacharyyamaoka.github.io/dataclass_values/peps/) |
-<!-- --8<-- [end:docs-map] -->
-
-## Decisions
-
-One record per real decision, in [`docs/peps/`](docs/peps/) (newest first; all of them on the
-[docs site](https://zacharyyamaoka.github.io/dataclass_values/peps/)).
-
-<!-- package-graph:decisions — generated from docs/peps frontmatter by tools/package_graph.py -->
-- [0003 · Adopt the package standard](docs/peps/0003-adopt-the-package-standard.md) — accepted, 2026-12-10
-- [0002 · Source, one citation type shared with robotparts' Spec](docs/peps/0002-source-citation-type.md) — accepted, 2026-12-10
-- [0001 · Value is the builtin, Space is derived, plain() strips](docs/peps/0001-value-is-the-builtin.md) — accepted, 2026-10-05
-<!-- /package-graph:decisions -->
-
 ## Built on
 
 <!-- --8<-- [start:built-on] -->
@@ -111,11 +65,14 @@ One record per real decision, in [`docs/peps/`](docs/peps/) (newest first; all o
 ## Used by
 
 <!-- --8<-- [start:used-by] -->
-<!-- package-graph:used-by — generated from the other packages' built_on by tools/package_graph.py; never hand-edit -->
-_No package under the scanned roots lists this one in its `built_on` yet._
+<!-- package-graph:used-by — generated from the other packages' built_on and pyproject dependencies by tools/package_graph.py; never hand-edit -->
+| Part | Kind | Used for |
+|---|---|---|
+| [dataclass-coverage](https://github.com/zacharyyamaoka/dataclass_coverage) | ours | dependency |
+| [py_dataclass_viewer](https://github.com/zacharyyamaoka/py_dataclass_viewer) | ours | dependency |
+| [robot-msgs](https://github.com/zacharyyamaoka/robot_msgs) | ours | dependency |
+| [scenario-db](https://github.com/zacharyyamaoka/scenario-db) | ours | dependency |
 <!-- /package-graph:used-by -->
 <!-- --8<-- [end:used-by] -->
-
-## License
 
 MIT
