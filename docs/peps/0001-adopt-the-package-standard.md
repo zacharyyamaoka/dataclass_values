@@ -1,6 +1,6 @@
 ---
 type: decision
-id: "0003"
+id: "0001"
 title: "Adopt the package standard"
 package: dataclass_values
 status: accepted
@@ -12,7 +12,7 @@ related: ["[[0001-value-is-the-builtin]]"]
 tags: [decision]
 ---
 
-# 0003 · Adopt the package standard
+# 0001 · Adopt the package standard
 
 ## Context
 
