@@ -1,5 +1,13 @@
 # Release gate
 
+```mermaid
+flowchart LR
+  contract[contract.md promise] --> test[one test in tests/test_api.py]
+  test --> imports[public imports only]
+  imports --> result{{pass / fail}}
+```
+
+
 Every promise in the [contract](contract.md) has one test in
 [`tests/test_api.py`](https://github.com/zacharyyamaoka/dataclass_values/blob/main/tests/test_api.py), called with
 public imports only, exactly as a user would. (README `## API` moved here and to the contract with the package

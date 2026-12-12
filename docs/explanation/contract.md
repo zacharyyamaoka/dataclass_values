@@ -3,6 +3,16 @@
 What goes in, what comes out, and what it refuses. Anything a caller may rely on is written here; anything not
 written here may change.
 
+```mermaid
+flowchart LR
+  given([Value raw + unit, bounds, dist, basis, Source]) --> value[Value: FloatValue / IntValue / StrValue / TupleValue]
+  value --> space[Space instance]
+  space --> sample([sample: same class, basis SAMPLED])
+  space --> viol([violations: one line per field])
+  value --> plain([plain: the builtin])
+  value -.-> refused{{ValueError outside range or choices, TypeError for bool and None}}
+```
+
 ## In
 
 - `Value(raw, unit=None, *, low, high, step, choices, dist, basis, source, measured_by, notes, date_accessed)`.

@@ -43,7 +43,7 @@ class FitsTheBelt(Space):
 space = FitsTheBelt(Split())
 rng = random.Random(1)
 draws = [space.sample(rng) for _ in range(1000)]
-print("all draws fit:", all(space.contains(d) for d in draws))
+print("all draws fit:", all(space.contains(draw) for draw in draws))
 print(space.violations(Split(0.7, 0.6)))
 
 # %%
@@ -56,7 +56,7 @@ over = Split(0.7, 0.6)
 fig, ax = plt.subplots(figsize=(6.4, 4), dpi=100, facecolor="white")
 ax.fill([0, 1, 0], [0, 0, 1], color=ACCENT, alpha=0.10)
 ax.plot([0, 1], [1, 0], color=MUTED, ls="--", lw=1.5)
-ax.scatter([d.left_m for d in draws], [d.right_m for d in draws], s=7, color=ACCENT, alpha=0.6)
+ax.scatter([draw.left_m for draw in draws], [draw.right_m for draw in draws], s=7, color=ACCENT, alpha=0.6)
 ax.plot([over.left_m], [over.right_m], "X", color=BAD, ms=18)
 ax.text(over.left_m, over.right_m + 0.07, f"Split{over.left_m, over.right_m} refused:\n{space.violations(over)[0]}",
         ha="center", va="bottom", fontsize=13, color=BAD, family="monospace")
@@ -65,5 +65,5 @@ ax.set_xlabel("left_m (m)", fontsize=14, color=INK)
 ax.set_ylabel("right_m (m)", fontsize=14, color=INK)
 ax.tick_params(labelsize=12, colors=MUTED)
 ax.set_title("left_m + right_m ≤ 1.0", fontsize=18, color=INK, loc="left")
-ax.set_title(f"{len(draws)} draws · all fit: {all(space.contains(d) for d in draws)}", fontsize=14, color=OK, loc="right")
+ax.set_title(f"{len(draws)} draws · all fit: {all(space.contains(draw) for draw in draws)}", fontsize=14, color=OK, loc="right")
 fig.tight_layout()

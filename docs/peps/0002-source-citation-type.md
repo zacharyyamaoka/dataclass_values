@@ -5,6 +5,7 @@ title: "Source, one citation type shared with robotparts' Spec"
 package: dataclass_values
 status: accepted
 date: 2026-12-10
+decided_by: Zach
 tags: [decision]
 ---
 
@@ -16,6 +17,16 @@ tags: [decision]
 - **Why:** robotparts' `Spec` and `Value` each kept their own provenance fields, and `Value.source` was a free
   string with no page or quote, so a catalog number lost its citation when it entered a config.
 
+## Context
+
+robotparts' `Spec` and `Value` each kept their own provenance fields, and `Value.source` was a free string with no page or quote, so a catalog number lost its citation when it entered a config.
+
+## Options
+
+- **Add page/quote/url as more Value keywords:** flattens a citation into the number's own metadata, and a second citation (or one shared by many values) has nowhere to go.
+- **Put Source in robotparts:** robot_msgs and configs would depend on a parts catalog to cite a document.
+- **A frozen `Source` dataclass here** (chosen).
+
 ## Decision
 
 1. `Source(url, kind=, page=, quote=, raw=, applies_to=)` is a frozen dataclass here, because citing a document is
@@ -23,12 +34,6 @@ tags: [decision]
 2. `Value(..., source=)` takes a `Source` or a str, so every existing call keeps working.
 3. robotparts keeps `Spec` as its catalog record and converts with `Spec.to_value()`; this package knows nothing
    about robotparts.
-
-## Alternatives weighed
-
-- **Add page/quote/url as more Value keywords:** flattens a citation into the number's own metadata, and a second
-  citation (or one shared by many values) has nowhere to go.
-- **Put Source in robotparts:** robot_msgs and configs would depend on a parts catalog to cite a document.
 
 ## Left open
 

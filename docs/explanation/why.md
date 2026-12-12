@@ -1,5 +1,13 @@
 # Why a Value is the builtin
 
+```mermaid
+flowchart LR
+  authored["Value(1.2, 'm', low, high, source)"] --> number[is a float: belt.width_m * 2 = 2.4]
+  authored --> space[Space.sample: same class, basis SAMPLED]
+  authored --> plain[plain: strips evidence at a boundary]
+```
+
+
 The syntax applies to any domain, so it is its own package: robot_msgs is one vocabulary built on it,
 py_dataclass_viewer is one app built on it (Zach, 2026-11-10: "the pydataclass syntax can technically apply to any
 domain! robot_msgs is just a particular domain.").

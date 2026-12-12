@@ -1,5 +1,14 @@
 # Run the tests and build the docs
 
+```mermaid
+flowchart LR
+  checkout[checkout] --> pytest[uv run --isolated pytest: stdlib only]
+  pytest --> readme[test_readme: quick start runs]
+  pytest --> gate[test_api: release gate]
+  checkout --> mkdocs[mkdocs serve or build --strict]
+```
+
+
 From a checkout:
 
 ```bash

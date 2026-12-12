@@ -5,6 +5,7 @@ title: "Value is the builtin, Space is derived, plain() strips"
 package: dataclass_values
 status: accepted
 date: 2026-10-05
+decided_by: Zach
 tags: [decision]
 ---
 
@@ -16,6 +17,16 @@ tags: [decision]
   we use a raw value normally and we can always strip it back to the plain value." 2026-11-10: "the pydataclass
   syntax can technically apply to any domain! robot_msgs is just a particular domain."
 
+## Context
+
+Zach, 2026-10-05: "I definitely don't want to have to do `width_m.value`." The rule was written down 2026-12-10 from the README, which said "do not re-litigate".
+
+## Options
+
+- **A wrapper (`x.value`):** every use site changes; ROS and numpy stop seeing a float.
+- **A parallel Space class per type:** two definitions of every bound, drifting apart.
+- **Value is the builtin** (chosen).
+
 ## Decision
 
 1. `Value(1.2, "m", …)` returns a float/int/str/tuple subclass: it IS the number, the evidence rides along, and
@@ -25,7 +36,3 @@ tags: [decision]
 3. `plain()` strips every Value at a runtime boundary (ROS, JSON).
 4. Domain-free and stdlib-only, its own package; robot_msgs and py_dataclass_viewer build on it.
 
-## Alternatives weighed
-
-- **A wrapper (`x.value`):** every use site changes; ROS and numpy stop seeing a float.
-- **A parallel Space class per type:** two definitions of every bound, drifting apart.
